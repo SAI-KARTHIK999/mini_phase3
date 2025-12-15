@@ -19,7 +19,7 @@ def test_endpoints():
     try:
         # Test root endpoint
         print("Testing root endpoint...")
-        response = requests.get(f"{base_url}/")
+        response = requests.get(f"{base_url}/)")
         print(f"Root endpoint status: {response.status_code}")
         if response.status_code == 200:
             print(f"Response: {response.json()}")
@@ -38,12 +38,12 @@ def test_endpoints():
         if response.status_code == 200:
             print(f"Response: {response.json()}")
             
-        print("\n✅ All endpoints are working correctly!")
+        print("\nOK All endpoints are working correctly!")
         
     except requests.exceptions.ConnectionError:
-        print("❌ Could not connect to server. Make sure the Flask server is running on port 5001")
+        print("Error: Could not connect to server. Make sure the Flask server is running on port 5001")
     except Exception as e:
-        print(f"❌ Error testing endpoints: {e}")
+        print(f"Error: Error testing endpoints: {e}")
 
 if __name__ == "__main__":
     # Check if requests is available
@@ -54,5 +54,5 @@ if __name__ == "__main__":
         subprocess.check_call([sys.executable, "-m", "pip", "install", "requests"])
         import requests
     
-    print("🚀 Testing Flask server endpoints...")
+    print("[rocket] Testing Flask server endpoints...")
     test_endpoints()

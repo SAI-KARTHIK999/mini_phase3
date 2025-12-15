@@ -116,27 +116,27 @@
   padding: 0.5rem 1rem;
   border-radius: 50px;
   font-size: 0.875rem;
-  border: 1px solid rgba(79, 70, 229, 0.3);
-  color: var(--fg);
+  border: 1px solid var(--border-medium);
+  color: var(--text-primary);
   font-weight: 600;
-  transition: all 0.3s ease;
+  transition: var(--transition);
 }
 
 .data-item:hover {
-  border-color: var(--primary);
-  background: rgba(79, 70, 229, 0.1);
+  border-color: var(--accent-gold);
+  background: rgba(212, 175, 55, 0.1);
   transform: translateY(-2px);
 }
 
 .data-purpose {
   margin: 0;
   font-size: 0.95rem;
-  color: var(--muted);
+  color: var(--text-muted);
   line-height: 1.6;
 }
 
 .data-purpose strong {
-  color: var(--fg);
+  color: var(--text-primary);
   font-weight: 600;
 }
 
@@ -166,16 +166,16 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--primary), #6366f1);
+  background: linear-gradient(90deg, var(--accent-gold), var(--accent-bronze));
   transform: scaleX(0);
   transition: transform 0.3s ease;
 }
 
 .consent-option:hover {
-  border-color: rgba(79, 70, 229, 0.3);
-  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--border-medium);
+  background: rgba(212, 175, 55, 0.08);
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-gold);
 }
 
 .consent-option:hover::before {
@@ -183,9 +183,9 @@
 }
 
 .consent-option.selected {
-  border-color: var(--primary);
-  background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(99, 102, 241, 0.05));
-  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.2);
+  border-color: var(--accent-gold);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(180, 83, 9, 0.05));
+  box-shadow: var(--shadow-gold);
 }
 
 .consent-option.selected::before {
@@ -203,14 +203,14 @@
   width: 20px;
   height: 20px;
   cursor: pointer;
-  accent-color: var(--primary);
+  accent-color: var(--accent-gold);
   flex-shrink: 0;
 }
 
 .consent-option-header h3 {
   margin: 0;
   font-size: 1.25rem;
-  color: var(--fg);
+  color: var(--text-primary);
   font-weight: 700;
   line-height: 1.4;
 }
@@ -218,7 +218,7 @@
 .consent-option-description {
   margin: 0.75rem 0 1rem 2.5rem;
   font-size: 0.95rem;
-  color: var(--muted);
+  color: var(--text-muted);
   line-height: 1.6;
 }
 
@@ -233,7 +233,7 @@
 
 .consent-option-details li {
   font-size: 0.875rem;
-  color: var(--muted);
+  color: var(--text-muted);
   position: relative;
   padding-left: 1.5rem;
   line-height: 1.5;
@@ -243,7 +243,7 @@
   content: "✓";
   position: absolute;
   left: 0;
-  color: var(--primary);
+  color: var(--accent-gold);
   font-weight: 700;
   font-size: 1rem;
 }
@@ -273,7 +273,7 @@
   margin: 0 0 1.25rem;
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--fg);
+  color: var(--text-primary);
 }
 
 .privacy-content {
@@ -304,7 +304,7 @@
   margin: 1.25rem 0 0.5rem;
   font-size: 1rem;
   font-weight: 700;
-  color: var(--primary);
+  color: var(--accent-gold);
 }
 
 .privacy-content h4:first-child {
@@ -314,7 +314,7 @@
 .privacy-content p {
   margin: 0 0 0.75rem;
   font-size: 0.9rem;
-  color: var(--muted);
+  color: var(--text-muted);
   line-height: 1.6;
 }
 
@@ -326,7 +326,7 @@
 
 .privacy-content ul li {
   font-size: 0.9rem;
-  color: var(--muted);
+  color: var(--text-muted);
   margin-bottom: 0.5rem;
   position: relative;
   padding-left: 1.25rem;
@@ -337,14 +337,14 @@
   content: "•";
   position: absolute;
   left: 0;
-  color: var(--primary);
+  color: var(--accent-gold);
   font-weight: 700;
 }
 
 .close-privacy-btn {
   margin-top: 1.25rem;
   padding: 0.625rem 1.5rem;
-  background: linear-gradient(90deg, var(--primary), #6366f1);
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-bronze));
   color: white;
   border: none;
   border-radius: 8px;
@@ -352,12 +352,12 @@
   font-size: 0.875rem;
   font-weight: 600;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+  box-shadow: var(--shadow-gold);
 }
 
 .close-privacy-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.3);
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.3);
 }
 
 /* Footer */
@@ -372,19 +372,19 @@
 .link-button {
   background: none;
   border: none;
-  color: var(--primary);
+  color: var(--accent-gold);
   text-decoration: none;
   cursor: pointer;
   font-size: 0.875rem;
   padding: 0;
   display: inline-block;
   font-weight: 600;
-  transition: all 0.3s ease;
+  transition: var(--transition);
   width: fit-content;
 }
 
 .link-button:hover {
-  color: #6366f1;
+  color: var(--accent-gold-hover);
   text-decoration: underline;
 }
 
@@ -407,54 +407,58 @@
 }
 
 .consent-actions .button-primary {
-  background: linear-gradient(90deg, var(--primary), #6366f1);
-  color: white;
-  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.12);
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-bronze));
+  color: var(--bg-primary);
+  box-shadow: var(--shadow-gold);
+  font-weight: 800;
 }
 
 .consent-actions .button-primary:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.3);
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+  background: linear-gradient(135deg, var(--accent-gold-hover), var(--accent-bronze-hover));
 }
 
 .consent-actions .button-primary:disabled {
   background: rgba(255, 255, 255, 0.1);
-  color: var(--muted);
+  color: var(--text-muted);
   cursor: not-allowed;
   opacity: 0.5;
   box-shadow: none;
+  filter: grayscale(1);
 }
 
 .consent-actions .button-secondary {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--fg);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
 }
 
 .consent-actions .button-secondary:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(212, 175, 55, 0.1);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
   transform: translateY(-2px);
 }
 
 /* Transparency Section */
 .consent-transparency {
   padding: 1.5rem 2.5rem;
-  background: rgba(79, 70, 229, 0.05);
-  border-top: 1px solid rgba(79, 70, 229, 0.1);
+  background: rgba(212, 175, 55, 0.05);
+  border-top: 1px solid var(--border-subtle);
   border-radius: 0 0 20px 20px;
 }
 
 .consent-transparency p {
   margin: 0;
   font-size: 0.875rem;
-  color: var(--muted);
+  color: var(--text-muted);
   line-height: 1.6;
   text-align: center;
 }
 
 .consent-transparency strong {
-  color: var(--fg);
+  color: var(--text-primary);
   font-weight: 600;
 }
 

@@ -1,0 +1,33 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    string line;
+    getline(cin, line);
+
+    for (char &c : line) {
+        if (c == '[' || c == ']' || c == ',') c = ' ';
+    }
+
+    stringstream ss(line);
+    vector<int> nums;
+    int x;
+    while (ss >> x) nums.push_back(x);
+
+    int target = nums.back();
+    nums.pop_back();
+
+    unordered_map<int,int> mp;
+
+    for (int i = 0; i < nums.size(); i++) {
+        int need = target - nums[i];
+        if (mp.count(need)) {
+            cout << "[" << mp[need] << "," << i << "]";
+            return 0;
+        }
+        mp[nums[i]] = i;
+    }
+
+    cout << "[]";
+    return 0;
+}

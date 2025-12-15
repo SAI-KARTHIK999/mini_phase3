@@ -1,6 +1,7 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import Webcam from 'react-webcam';
 import ConsentModal from '../components/ConsentModal';
+import ResumeUpload from '../components/ResumeUpload';
 
 function Interview({ user }) {
   const webcamRef = useRef(null);
@@ -16,11 +17,11 @@ function Interview({ user }) {
   const [recordingTimer, setRecordingTimer] = useState(null);
 
   // Sequenced interview state
-  const questions = [
+  const [questions, setQuestions] = useState([
     { id: 'q1', text: 'Tell me about a challenging project you worked on.' },
     { id: 'q2', text: 'Describe a situation where you had to learn something new quickly.' },
     { id: 'q3', text: 'Walk me through how you would approach debugging a complex issue.' }
-  ];
+  ]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [canGoNext, setCanGoNext] = useState(false);
 
@@ -33,6 +34,11 @@ function Interview({ user }) {
   const [userId, setUserId] = useState(null);
   const [consentId, setConsentId] = useState(null);
   const [retentionInfo, setRetentionInfo] = useState(null);
+  
+  // Resume upload state
+  const [showResumeUpload, setShowResumeUpload] = useState(false);
+  const [resumeUploaded, setResumeUploaded] = useState(false);
+  const [resumeData, setResumeData] = useState(null);
 
   useEffect(() => {
     // Set user ID from props or generate a temporary one
@@ -50,7 +56,7 @@ function Interview({ user }) {
   }, [user]);
 
   // Derived current question
-  const currentQuestion = questions[currentIndex];
+  const currentQuestion = questions && questions[currentIndex] ? questions[currentIndex] : null;
 
   // Handle consent submission
   const handleConsentSubmit = async (permissions) => {
@@ -82,6 +88,9 @@ function Interview({ user }) {
       setConsentId(data.consent_id);
       setConsentGiven(true);
       setShowConsentModal(false);
+      
+      // Show resume upload after consent
+      setShowResumeUpload(true);
 
       console.log('Consent recorded:', data);
     } catch (error) {
@@ -93,6 +102,20 @@ function Interview({ user }) {
   // Handle modal close without consent
   const handleConsentModalClose = () => {
     alert('You must provide consent to continue with the interview.');
+  };
+  
+  // Handle resume upload completion
+  const handleResumeUploaded = (data) => {
+    console.log('Resume uploaded and analyzed:', data);
+    setResumeData(data);
+    setResumeUploaded(true);
+    setShowResumeUpload(false);
+    
+    // Update questions with personalized ones from resume
+    if (data.questions && data.questions.length > 0) {
+      setQuestions(data.questions);
+      console.log('Updated questions based on resume:', data.questions);
+    }
   };
 
   const handleDataAvailable = useCallback(({ data }) => {
@@ -386,6 +409,17 @@ function Interview({ user }) {
       />
     );
   }
+  
+  // Show resume upload after consent
+  if (showResumeUpload && !resumeUploaded) {
+    return (
+      <ResumeUpload 
+        onResumeUploaded={handleResumeUploaded}
+        userId={userId}
+        consentId={consentId}
+      />
+    );
+  }
 
   // Show practice mode UI if user declined recording
   if (sessionMode === 'practice') {
@@ -400,7 +434,7 @@ function Interview({ user }) {
             <h1>AI Interview Practice</h1>
             <div className="question-display">
               <div className="question-label">💬 Question {currentIndex + 1} of {questions.length}</div>
-              <p className="question-text">{currentQuestion.text}</p>
+              <p className="question-text">{currentQuestion?.text || 'Loading question...'}</p>
             </div>
           </div>
         </div>
@@ -409,7 +443,7 @@ function Interview({ user }) {
           <div className="interview-grid">
             <div className="question-panel card">
               <h3 className="panel-title">Current Question</h3>
-              <p className="panel-text">{currentQuestion.text}</p>
+              <p className="panel-text">{currentQuestion?.text || 'Loading question...'}</p>
               <div className="panel-footer">
                 <button
                   className="button button-secondary"
@@ -518,7 +552,7 @@ function Interview({ user }) {
             </div>
             <div className="question-content-main">
               <h3 className="panel-title">Current Question</h3>
-              <p className="panel-text">{currentQuestion.text}</p>
+              <p className="panel-text">{currentQuestion?.text || 'Loading question...'}</p>
             </div>
             
             {feedback && (

@@ -14,3 +14,5 @@ fastapi
 uvicorn
 motor
 pydantic
+PyPDF2
+pdfplumber
